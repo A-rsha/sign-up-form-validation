@@ -92,13 +92,14 @@ form.addEventListener('submit', (event) => {
         isValid = false;
      }
 
+     const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[%&?_#=-])[A-Za-z\d%&?_#=-]{8,}$/;
      if(password === ''){
-        passwordError.textContent = 'password is required';
-        passwordError.style.color ='red';
+        document.getElementById('passwordError').textContent = 'password is required';
+         document.getElementById('passwordError').style.color ='red';
         isValid =false;
-     }else if (password.length < 8){
-        passwordError.textContent = 'password must be at least 8 characters long.';
-        passwordError.style.color = 'red';
+     }else if (passwordRegex.length < 8){
+       document.getElementById('passwordError').textContent = 'password must be at least 6 characters long.';
+        document.getElementById('passwordError').style.color = 'red';
         isValid = false;
      }
 
